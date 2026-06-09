@@ -1,0 +1,308 @@
+﻿<style>
+  :root { --bg:#f5f6fa;--card:#fff;--border:#e2e5ee;--text:#2d3436;--sub:#636e72;--accent:#ee4d2d;--green:#00b894;--blue:#0984e3;--warn:#fdcb6e;--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.06) }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+  .header{background:linear-gradient(135deg,#ee4d2d,#f05d40);color:#fff;padding:24px 32px;text-align:center}
+  .header h1{font-size:24px;font-weight:700}
+  .header p{font-size:13px;opacity:.85;margin-top:4px}
+  .container{max-width:1060px;margin:24px auto;padding:0 20px}
+  .row{display:flex;gap:20px;flex-wrap:wrap}
+  .col{flex:1;min-width:320px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
+  .card h2{font-size:16px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .card h2 .title-left{display:flex;align-items:center;gap:8px}
+  .card h2 .icon{font-size:20px}
+  .form-group{margin-bottom:14px}
+  .form-group label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:4px}
+  .form-group label .unit{font-weight:400;color:#b2bec3}
+  input,select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;outline:none;transition:border-color .2s;background:#fafbfc}
+  input:focus,select:focus{border-color:var(--accent);background:#fff}
+  input[readonly]{background:#f0f0f3;color:#888;cursor:default}
+  input[type=range]{padding:0;border:none;background:transparent;height:6px;accent-color:var(--accent)}
+  .input-row{display:flex;gap:8px;align-items:center}
+  .input-row input{flex:1}
+  .input-row .suffix{font-size:13px;color:var(--sub);white-space:nowrap;min-width:40px}
+  .rate-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+  .rate-badge .dot{width:7px;height:7px;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .rate-badge{background:#e8f5e9;color:#2e7d32}
+  .rate-badge .dot{background:#4caf50}
+  .rate-badge.loading{background:#fff3e0;color:#e65100}
+  .rate-badge.error{background:#ffebee;color:#c62828}
+  .rate-badge.loading .dot{background:#ff9800}
+  .rate-badge.error .dot{background:#f44336}
+  .currency-row{display:flex;gap:12px;align-items:stretch}
+  .currency-col{flex:1;padding:14px;border-radius:10px;background:#f8f9fb;border:2px solid transparent;transition:border-color .3s}
+  .currency-col.active{border-color:var(--accent);background:#fff5f3}
+  .currency-col .ccy-label{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:10px;letter-spacing:1px}
+  .currency-col.active .ccy-label{color:var(--accent)}
+  .currency-col input{font-size:20px;font-weight:700;padding:10px 12px;background:#fff}
+  .currency-col.active input{border-color:var(--accent)}
+  .currency-divider{display:flex;align-items:center;font-size:16px;color:#b2bec3;font-weight:700}
+  .switch-group{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+  .switch-group span{font-size:13px;font-weight:500}
+  .switch{position:relative;width:44px;height:24px;display:inline-block}
+  .switch input{display:none}
+  .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#dfe6e9;border-radius:24px;transition:.3s}
+  .slider::before{content:"";position:absolute;width:20px;height:20px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:.3s}
+  input:checked+.slider{background:var(--accent)}
+  input:checked+.slider::before{transform:translateX(20px)}
+  .range-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .range-row input[type=range]{flex:1}
+  .range-row .val{min-width:40px;text-align:center;font-weight:700;font-size:14px;color:var(--accent)}
+  .result-item{display:flex;justify-content:space-between;padding:8px 0;font-size:14px;border-bottom:1px solid #f1f2f6}
+  .result-item:last-child{border-bottom:none}
+  .result-item .rlabel{color:var(--sub)}
+  .result-item .rvalue{font-weight:600;text-align:right}
+  .result-item .rvalue.danger{color:var(--accent)}
+  .result-item .rvalue.success{color:var(--green)}
+  .result-item .rvalue .sub{color:#b2bec3;font-size:11px;display:block;font-weight:400}
+  .result-divider{border-top:2px dashed var(--border);margin:10px 0;padding-top:6px}
+  .big-number{text-align:center;padding:20px 0 12px}
+  .big-number .amount{font-size:40px;font-weight:800;color:var(--green)}
+  .big-number .amount.warn{color:var(--accent)}
+  .big-number .rmb-amount{font-size:22px;font-weight:600;color:#636e72;margin-top:2px}
+  .big-number .label{font-size:13px;color:var(--sub);margin-top:2px}
+  .gauge{display:flex;gap:16px;justify-content:center;padding:8px 0 16px}
+  .gauge-item{text-align:center;padding:12px 18px;border-radius:var(--radius);background:#f8f9fb;min-width:100px}
+  .gauge-item .pct{font-size:28px;font-weight:800}
+  .gauge-item .pct.good{color:var(--green)}
+  .gauge-item .pct.ok{color:#e17055}
+  .gauge-item .pct.bad{color:var(--accent)}
+  .gauge-item .tag{font-size:11px;color:var(--sub);margin-top:2px}
+  .notice{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:12px 16px;font-size:12px;color:#e17055;margin-top:16px}
+  .info-box{background:#e3f2fd;border:1px solid #90caf9;border-radius:8px;padding:10px 14px;font-size:12px;color:#1565c0;margin-top:12px}
+  .btn{padding:10px 18px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#d44026}
+  .btn-outline{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn-outline:hover{background:#fff5f3}
+  .btn-sm{padding:6px 12px;font-size:12px}
+  .btn-danger{background:#fff;color:#c62828;border:1.5px solid #c62828;font-size:12px;padding:6px 12px}
+  .btn-danger:hover{background:#ffebee}
+  .reverse-result{background:linear-gradient(135deg,#e8f5e9,#f1f8e9);border-radius:10px;padding:16px;margin-top:12px}
+  .reverse-result .price{font-size:32px;font-weight:800;color:var(--green)}
+  .reverse-result .price-rmb{font-size:18px;color:var(--sub)}
+  .save-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .save-bar input{flex:1;min-width:150px}
+  .history-table{width:100%;border-collapse:collapse;font-size:13px}
+  .history-table th{background:#f8f9fb;padding:10px 8px;text-align:left;font-weight:700;color:var(--sub);border-bottom:2px solid var(--border);white-space:nowrap}
+  .history-table td{padding:10px 8px;border-bottom:1px solid #f1f2f6}
+  .history-table tr:hover td{background:#fafbfc}
+  .history-table .del-btn{background:none;border:none;color:#b2bec3;cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px}
+  .history-table .del-btn:hover{color:var(--accent);background:#fff5f3}
+  .history-table .load-btn{background:none;border:none;color:var(--blue);cursor:pointer;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px}
+  .history-table .load-btn:hover{background:#e3f2fd}
+  .history-empty{text-align:center;padding:30px;color:#b2bec3;font-size:14px}
+  .footer{text-align:center;padding:20px;font-size:11px;color:#b2bec3}
+  @media(max-width:700px){.row{flex-direction:column}.currency-row{flex-direction:column}.currency-divider{transform:rotate(90deg)}.save-bar{flex-direction:column}.save-bar input{width:100%}.history-table{font-size:11px}.history-table th,.history-table td{padding:6px 4px}.header{padding:18px 16px}.header h1{font-size:20px}.big-number .amount{font-size:32px}.big-number .rmb-amount{font-size:18px}.reverse-result .price{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="header"><h1>Shopee MY Profit Calc</h1><p>Loading...</p></div>
+</body></html>
+
+<div class="container">
+<div class="row">
+<div class="col">
+<div class="card">
+<h2><span class="title-left"><span class="icon">📦</span>产品信息</span><span class="rate-badge loading" id="rateBadge"><span class="dot"></span><span id="rateText">获取汇率中...</span></span></h2>
+<div class="form-group" style="margin-bottom:6px"><label>售价<span style="font-weight:400;font-size:11px;color:#b2bec3">（输入任一币种，另一币种自动换算）</span></label></div>
+<div class="currency-row" style="margin-bottom:16px">
+<div class="currency-col active" id="colSellMYR"><div class="ccy-label">🇲🇾 MYR 马币</div><input type="number" id="sellMYR" value="100" min="0" step="0.01"></div>
+<div class="currency-divider">⇄</div>
+<div class="currency-col" id="colSellRMB"><div class="ccy-label">🇨🇳 RMB 人民币</div><input type="number" id="sellRMB" value="" min="0" step="0.01"></div>
+</div>
+<div class="currency-row" style="margin-bottom:14px">
+<div class="currency-col active" id="colCostMYR"><div class="ccy-label">🇲🇾 MYR 马币</div><input type="number" id="costMYR" value="25" min="0" step="0.01"></div>
+<div class="currency-divider">⇄</div>
+<div class="currency-col" id="colCostRMB"><div class="ccy-label">🇨🇳 RMB 人民币</div><input type="number" id="costRMB" value="" min="0" step="0.01"></div>
+</div>
+<div class="form-group"><label>产品类目</label><select id="category">
+<option value="5">电子 Electronics</option><option value="6" selected>时尚 Fashion</option>
+<option value="6">美妆护肤 Beauty</option><option value="5">家居生活 Home</option>
+<option value="5">运动户外 Sports</option><option value="4">汽车用品 Auto</option>
+<option value="4">书籍文具 Books</option><option value="5">玩具游戏 Toys</option>
+<option value="6">健康保健 Health</option><option value="5">母婴 Baby</option>
+<option value="5">食品饮料 FMCG</option><option value="5">其他 Others</option>
+</select></div></div>
+
+<div class="card">
+<h2><span class="title-left"><span class="icon">📮</span>SLS跨境物流费估算<span style="font-weight:400;font-size:11px;color:#b2bec3">中国→马来西亚</span></span></h2>
+<div class="form-group"><label>包裹重量<span class="unit">克(g)</span></label>
+<div class="input-row"><input type="number" id="pkgWeight" value="500" min="10" max="30000" step="10"><span class="suffix">g</span></div>
+<div style="margin-top:6px"><input type="range" id="pkgWeightSlider" min="10" max="10000" value="500" step="10"></div>
+<div style="display:flex;justify-content:space-between;font-size:10px;color:#b2bec3"><span>10g</span><span>1kg</span><span>2kg</span><span>5kg</span><span>10kg</span></div></div>
+<div class="result-item"><span class="rlabel">📦预估SLS运费</span><span class="rvalue" id="estSLS" style="font-size:18px;color:var(--accent)">RM 5.00<span class="sub" id="estSLSRMB" style="font-size:11px">≈ ¥8.40</span></span></div>
+<div class="result-item"><span class="rlabel">手动覆盖</span><span class="rvalue"><input type="number" id="logistics" value="" min="0" step="0.01" placeholder="留空则用预估值" style="width:120px;padding:6px 8px;font-size:13px"><span style="font-size:11px;color:#b2bec3;margin-left:4px">MYR</span></span></div>
+<div class="info-box">💡首重RM5/500g+续重RM3.5/500g，实际以Shopee SLS价目表为准。</div></div>
+
+<div class="card">
+<h2><span class="title-left"><span class="icon">🫥</span>隐藏成本<span style="font-weight:400;font-size:11px;color:#b2bec3">容易忽略的费用，默认关闭</span></span></h2>
+<div class="switch-group"><span>💸提现手续费（跨境回款到国内卡）</span><label class="switch"><input type="checkbox" id="optWithdraw"><span class="slider"></span></label></div>
+<div class="range-row" id="rowWithdraw" style="display:none"><span style="font-size:12px;color:var(--sub)">费率</span><input type="range" id="withdrawRate" min="0.5" max="5" value="1.5" step="0.1"><span class="val" id="withdrawVal">1.5%</span><span style="font-size:11px;color:#b2bec3">x利润</span></div>
+<div class="switch-group"><span>🔄退货损耗预留</span><label class="switch"><input type="checkbox" id="optReturn"><span class="slider"></span></label></div>
+<div class="range-row" id="rowReturn" style="display:none"><span style="font-size:12px;color:var(--sub)">费率</span><input type="range" id="returnRate" min="1" max="15" value="5" step="0.5"><span class="val" id="returnVal">5%</span><span style="font-size:11px;color:#b2bec3">x售价</span></div>
+<div class="switch-group"><span>🎫大促折扣预留</span><label class="switch"><input type="checkbox" id="optPromo"><span class="slider"></span></label></div>
+<div class="range-row" id="rowPromo" style="display:none"><span style="font-size:12px;color:var(--sub)">费率</span><input type="range" id="promoRate" min="1" max="20" value="5" step="0.5"><span class="val" id="promoVal">5%</span><span style="font-size:11px;color:#b2bec3">x售价</span></div>
+<div class="form-group" style="margin-top:10px"><label>📦打包耗材<span class="unit">MYR/单</span></label><div class="input-row"><input type="number" id="packaging" value="0" min="0" step="0.1" placeholder="例如0.50"><span class="suffix">MYR</span></div></div>
+<div class="info-box" style="margin-top:8px">💡提现手续费按最终利润计算，退货/折扣按售价计算，打包耗材按固定金额扣除。这些费用通常不在Shopee账单中明示，但实际存在。</div></div>
+
+<div class="card">
+<h2><span class="title-left"><span class="icon">⚙️</span>可选费用</span></h2>
+<div class="switch-group"><span>Coins Cashback（购物返币）</span><label class="switch"><input type="checkbox" id="optCoins" checked><span class="slider"></span></label></div>
+<div class="range-row" id="rowCoins"><input type="range" id="coinsRate" min="0" max="5" value="3" step="0.5"><span class="val" id="coinsVal">3%</span></div>
+<div class="switch-group"><span>Free Shipping（包邮免运）</span><label class="switch"><input type="checkbox" id="optShip" checked><span class="slider"></span></label></div>
+<div class="range-row" id="rowShip"><input type="range" id="shipRate" min="0" max="5" value="3" step="0.5"><span class="val" id="shipVal">3%</span></div>
+<div class="switch-group"><span>广告投放</span><label class="switch"><input type="checkbox" id="optAd"><span class="slider"></span></label></div>
+<div class="range-row" id="rowAd" style="display:none"><input type="range" id="adRate" min="0" max="20" value="10" step="0.5"><span class="val" id="adVal">10%</span></div></div>
+</div>
+
+<div class="col">
+<div class="card">
+<h2><span class="title-left"><span class="icon">💰</span>利润结果</span></h2>
+<div class="big-number"><div class="amount" id="profitAmount">RM 36.38</div><div class="rmb-amount" id="profitRMB">≈ ¥236.47</div><div class="label">预计到手利润（双币种）</div></div>
+<div class="gauge"><div class="gauge-item"><div class="pct good" id="grossMargin">75.0%</div><div class="tag">商品毛利率</div></div><div class="gauge-item"><div class="pct ok" id="netMargin">36.4%</div><div class="tag">净毛利率</div></div></div>
+<div class="result-item"><span class="rlabel">售价</span><span class="rvalue" id="rSell">RM 100.00<span class="sub">≈ ¥650.00</span></span></div>
+<div class="result-item"><span class="rlabel">进货成本</span><span class="rvalue danger" id="rCost">- RM 25.00<span class="sub">≈ ¥162.50</span></span></div>
+<div class="result-divider"></div>
+<div class="result-item"><span class="rlabel">佣金(<span id="rCommPct">6</span>%)</span><span class="rvalue danger" id="rComm">- RM 6.00</span></div>
+<div class="result-item"><span class="rlabel">SST销售与服务税(佣金的8%)</span><span class="rvalue danger" id="rSst">- RM 0.48</span></div>
+<div class="result-item"><span class="rlabel">交易支付费(2.12%)</span><span class="rvalue danger" id="rTxn">- RM 2.12</span></div>
+<div class="result-item"><span class="rlabel">技术支持费(5%)</span><span class="rvalue danger" id="rTech">- RM 5.00</span></div>
+<div class="result-item"><span class="rlabel">平台支持费</span><span class="rvalue danger" id="rPlatform">- RM 0.50</span></div>
+<div class="result-item" id="rowCoinsR"><span class="rlabel">Coins Cashback购物返币(<span id="rCoinsPct">3</span>%)</span><span class="rvalue danger" id="rCoins">- RM 3.00</span></div>
+<div class="result-item" id="rowShipR"><span class="rlabel">Free Shipping包邮(<span id="rShipPct">3</span>%)</span><span class="rvalue danger" id="rShip">- RM 3.00</span></div>
+<div class="result-item" id="rowAdR" style="display:none"><span class="rlabel">广告费(<span id="rAdPct">10</span>%)</span><span class="rvalue danger" id="rAd">- RM 10.00</span></div>
+<div class="result-item" id="rowLogR"><span class="rlabel">SLS跨境物流</span><span class="rvalue danger" id="rLog">- RM 8.00<span class="sub" id="rLogSub">≈ ¥13.44</span></span></div>
+<div class="result-item" id="rowPackR" style="display:none"><span class="rlabel">打包耗材</span><span class="rvalue danger" id="rPack">- RM 0.00</span></div>
+<div class="result-item" id="rowWithdrawR" style="display:none"><span class="rlabel">提现手续费(<span id="rWithdrawPct">1.5</span>%)</span><span class="rvalue danger" id="rWithdraw">- RM 0.00</span></div>
+<div class="result-item" id="rowReturnR" style="display:none"><span class="rlabel">退货损耗预留(<span id="rReturnPct">5</span>%)</span><span class="rvalue danger" id="rReturn">- RM 0.00</span></div>
+<div class="result-item" id="rowPromoR" style="display:none"><span class="rlabel">大促折扣预留(<span id="rPromoPct">5</span>%)</span><span class="rvalue danger" id="rPromo">- RM 0.00</span></div>
+<div class="result-divider"></div>
+<div class="result-item" style="font-size:16px;font-weight:700;padding:12px 0"><span>实际到手</span><span class="rvalue success" id="rNet" style="font-size:18px">RM 36.38<span class="sub" id="rNetSub" style="font-size:13px">≈ ¥236.47</span></span></div>
+<div class="result-item"><span class="rlabel">平台费用合计</span><span class="rvalue danger" id="rTotalFees">- RM 20.10</span></div>
+<div class="result-item"><span class="rlabel">总费用占售价</span><span class="rvalue" id="rFeeRate">20.1%</span></div>
+<div class="notice" id="noticeBox" style="display:none"></div></div>
+
+<div class="card">
+<h2><span class="title-left"><span class="icon">🎯</span>定价反推</span></h2>
+<div class="form-group"><label>目标净毛利率</label><div class="input-row"><input type="range" id="targetMarginSlider" min="5" max="60" value="30" step="1"><span class="val" id="targetMarginVal" style="color:var(--accent)">30%</span></div></div>
+<div class="reverse-result"><div style="font-size:12px;color:var(--sub);margin-bottom:4px">达成30%净毛利率，至少需要卖：</div><div class="price" id="reversePriceMYR">RM 67.34</div><div class="price-rmb" id="reversePriceRMB">≈ ¥437.71</div></div>
+<div style="margin-top:12px"><button class="btn btn-primary" id="btnApplyReverse" style="width:100%">📌应用此售价到计算器</button></div></div>
+</div></div>
+
+<div class="card">
+<h2><span class="title-left"><span class="icon">💾</span>保存&amp;历史记录</span></h2>
+<div class="save-bar">
+<input type="text" id="saveNote" placeholder="产品备注名（例如：女士T恤-白色-M码）" style="flex:2">
+<button class="btn btn-primary" id="btnSave">💾保存当前计算</button>
+<button class="btn btn-danger" id="btnClearAll">🗑清空全部记录</button></div>
+<div id="historyContainer">
+<div class="history-empty" id="historyEmpty">📋暂无记录，保存一条计算结果就会出现在这里</div>
+<table class="history-table" id="historyTable" style="display:none"><thead><tr><th>时间</th><th>备注</th><th>类目</th><th>售价MYR</th><th>成本MYR</th><th>净利MYR</th><th>净利率</th><th>操作</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
+
+<div class="footer">费率基于Shopee Malaysia 2026 Q2公开数据·汇率来自多重API实时数据·SLS运费为近似估算·数据保存在浏览器本地</div>
+</div>
+
+<script>
+var R=1.68;
+async function tU(u,l){try{var r=await fetch(u);var d=await r.json();var v=d.rates&&d.rates.CNY?d.rates.CNY:(d.rates&&d.rates.RMB?d.rates.RMB:null);if(v&&v>0){R=v;return{ok:1}}}catch(e){}return{ok:0}}
+async function fR(){var b=document.getElementById("rateBadge");var t=document.getElementById("rateText");b.className="rate-badge loading";t.textContent="获取汇率中...";var a=[{url:"https://api.exchangerate-api.com/v4/latest/MYR"},{url:"https://open.er-api.com/v6/latest/MYR"},{url:"https://api.frankfurter.app/latest?from=MYR&to=CNY"}];var r=null;for(var i=0;i<a.length;i++){r=await tU(a[i].url);if(r.ok)break}
+if(r&&r.ok){b.className="rate-badge";var n=new Date();t.textContent="1 MYR = "+R.toFixed(4)+" RMB ("+n.toLocaleDateString("zh-CN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+")"}else{b.className="rate-badge error";t.textContent="实时获取失败-使用默认1.68"}uA()}
+function eS(w){if(w<=0)return 0;if(w<=500)return 5;return 5+Math.ceil((w-500)/500)*3.5}
+var E={};
+(function(){var ids="sellMYR,sellRMB,costMYR,costRMB,category,pkgWeight,pkgWeightSlider,estSLS,estSLSRMB,logistics,optCoins,coinsRate,coinsVal,optShip,shipRate,shipVal,optAd,adRate,adVal,optWithdraw,withdrawRate,withdrawVal,optReturn,returnRate,returnVal,optPromo,promoRate,promoVal,packaging,profitAmount,profitRMB,grossMargin,netMargin,rSell,rCost,rCommPct,rComm,rSst,rTxn,rTech,rPlatform,rCoinsPct,rCoins,rShipPct,rShip,rAdPct,rAd,rLog,rLogSub,rPack,rWithdrawPct,rWithdraw,rReturnPct,rReturn,rPromoPct,rPromo,rNet,rNetSub,rTotalFees,rFeeRate,noticeBox,rowCoins,rowShip,rowAd,rowCoinsR,rowShipR,rowAdR,rowLogR,rowPackR,rowWithdraw,rowReturn,rowPromo,rowWithdrawR,rowReturnR,rowPromoR,colSellMYR,colSellRMB,colCostMYR,colCostRMB,targetMarginSlider,targetMarginVal,reversePriceMYR,reversePriceRMB,btnApplyReverse,saveNote,btnSave,btnClearAll,historyTable,historyBody,historyEmpty".split(",");for(var i=0;i<ids.length;i++)E[ids[i]]=document.getElementById(ids[i])})();
+function fM(n){return"RM "+n.toFixed(2)}
+function fRMB(n){return"¥ "+n.toFixed(2)}
+function pct(n){return n.toFixed(1)+"%"}
+function tR(myr){return myr*R}
+function tM(rmb){return R>0?rmb/R:0}
+function gL(){var m=parseFloat(E.logistics.value);if(!isNaN(m)&&m>=0&&E.logistics.value.trim()!=="")return m;return eS(parseFloat(E.pkgWeight.value)||0)}
+function uSD(){var w=parseFloat(E.pkgWeight.value)||0;var e=eS(w);if(w>0)E.estSLS.innerHTML=fM(e)+'<span class="sub" style="font-size:11px">≈ '+fRMB(tR(e))+'</span>';else E.estSLS.innerHTML='RM --'}
+E.pkgWeight.addEventListener("input",function(){E.pkgWeightSlider.value=this.value;uSD();uA()});
+E.pkgWeightSlider.addEventListener("input",function(){E.pkgWeight.value=this.value;uSD();uA()});
+var lE={sell:"MYR",cost:"MYR"};
+function hC(w,t){if(t==="sell"){E.colSellMYR.className="currency-col"+(w==="MYR"?" active":"");E.colSellRMB.className="currency-col"+(w==="RMB"?" active":"")}else{E.colCostMYR.className="currency-col"+(w==="MYR"?" active":"");E.colCostRMB.className="currency-col"+(w==="RMB"?" active":"")}}
+E.sellMYR.addEventListener("input",function(){if(document.activeElement!==E.sellMYR)return;lE.sell="MYR";hC("MYR","sell");var v=parseFloat(E.sellMYR.value)||0;E.sellRMB.value=v>0?tR(v).toFixed(2):"";uA()});
+E.sellRMB.addEventListener("input",function(){if(document.activeElement!==E.sellRMB)return;lE.sell="RMB";hC("RMB","sell");var v=parseFloat(E.sellRMB.value)||0;E.sellMYR.value=v>0?tM(v).toFixed(2):"";uA()});
+E.costMYR.addEventListener("input",function(){if(document.activeElement!==E.costMYR)return;lE.cost="MYR";hC("MYR","cost");var v=parseFloat(E.costMYR.value)||0;E.costRMB.value=v>0?tR(v).toFixed(2):"";uA()});
+E.costRMB.addEventListener("input",function(){if(document.activeElement!==E.costRMB)return;lE.cost="RMB";hC("RMB","cost");var v=parseFloat(E.costRMB.value)||0;E.costMYR.value=v>0?tM(v).toFixed(2):"";uA()});
+function uA(){
+var s=parseFloat(E.sellMYR.value)||0,c=parseFloat(E.costMYR.value)||0,cp=parseFloat(E.category.value)||5;
+var co=E.optCoins.checked,cr=parseFloat(E.coinsRate.value)||0;
+var so=E.optShip.checked,sr=parseFloat(E.shipRate.value)||0;
+var ao=E.optAd.checked,ar=parseFloat(E.adRate.value)||0;
+var lo=gL();
+var wo=E.optWithdraw.checked,wr=parseFloat(E.withdrawRate.value)||0;
+var ro=E.optReturn.checked,rr=parseFloat(E.returnRate.value)||0;
+var po=E.optPromo.checked,pr=parseFloat(E.promoRate.value)||0;
+var pk=parseFloat(E.packaging.value)||0;
+E.rowCoins.style.display=co?"flex":"none";E.rowShip.style.display=so?"flex":"none";E.rowAd.style.display=ao?"flex":"none";
+E.rowWithdraw.style.display=wo?"flex":"none";E.rowReturn.style.display=ro?"flex":"none";E.rowPromo.style.display=po?"flex":"none";
+E.rowCoinsR.style.display=co?"":"none";E.rowShipR.style.display=so?"":"none";E.rowAdR.style.display=ao?"":"none";
+E.rowLogR.style.display=lo>0?"":"none";
+E.rowWithdrawR.style.display=wo?"":"none";E.rowReturnR.style.display=ro?"":"none";E.rowPromoR.style.display=po?"":"none";E.rowPackR.style.display=pk>0?"":"none";
+if(s<=0){E.profitAmount.textContent="RM 0.00";E.profitRMB.textContent="≈ ¥0.00";E.profitAmount.className="amount";E.reversePriceMYR.textContent="RM --";E.reversePriceRMB.textContent="";return}
+var cm=s*cp/100,st=cm*0.08,tx=s*0.0212,te=s*0.05,pl=0.5;
+var ci=co?s*cr/100:0,si=so?s*sr/100:0,ai=ao?s*ar/100:0;
+var pf=cm+st+tx+te+pl+ci+si+ai;
+var tp=s-c-pf-lo-pk;
+var rl=ro?s*rr/100:0,ps=po?s*pr/100:0;
+var wf=wo?Math.max(0,tp-rl-ps)*wr/100:0;
+var hc=wf+rl+ps+pk,tf=pf+hc;
+var np=s-c-tf-lo,gm=s>0?((s-c)/s)*100:0,nm=s>0?(np/s)*100:0,fr=s>0?(tf/s)*100:0;
+var nmr=np>0?np:0;
+E.profitAmount.textContent=fM(nmr);E.profitAmount.className="amount"+(np<0?" warn":"");
+E.profitRMB.textContent="≈ "+fRMB(tR(nmr));
+E.grossMargin.textContent=pct(gm);E.grossMargin.className="pct "+(gm>=50?"good":gm>=30?"ok":"bad");
+E.netMargin.textContent=pct(nm);E.netMargin.className="pct "+(nm>=20?"good":nm>=10?"ok":"bad");
+E.rSell.innerHTML=fM(s)+'<span class="sub">≈ '+fRMB(tR(s))+'</span>';
+E.rCost.innerHTML="- "+fM(c)+'<span class="sub">≈ '+fRMB(tR(c))+'</span>';
+E.rCommPct.textContent=cp;E.rComm.textContent="- "+fM(cm);E.rSst.textContent="- "+fM(st);
+E.rTxn.textContent="- "+fM(tx);E.rTech.textContent="- "+fM(te);E.rPlatform.textContent="- "+fM(pl);
+E.rCoinsPct.textContent=cr;E.rCoins.textContent="- "+fM(ci);
+E.rShipPct.textContent=sr;E.rShip.textContent="- "+fM(si);
+E.rAdPct.textContent=ar;E.rAd.textContent="- "+fM(ai);
+E.rLog.innerHTML="- "+fM(lo)+'<span class="sub" style="font-size:11px">≈ '+fRMB(tR(lo))+'</span>';
+E.rPack.textContent="- "+fM(pk);
+E.rWithdrawPct.textContent=wr;E.rWithdraw.textContent="- "+fM(wf);
+E.rReturnPct.textContent=rr;E.rReturn.textContent="- "+fM(rl);
+E.rPromoPct.textContent=pr;E.rPromo.textContent="- "+fM(ps);
+E.rNet.innerHTML=fM(nmr)+'<span class="sub" style="font-size:13px">≈ '+fRMB(tR(nmr))+'</span>';
+E.rTotalFees.textContent="- "+fM(tf);E.rFeeRate.textContent=pct(fr);
+window._cc={sell:s,cost:c,netProfit:nmr,netMarginVal:nm,commPct:cp,category:E.category.value};
+if(nm<15&&s>0){E.noticeBox.style.display="block";E.noticeBox.innerHTML=nm<0?"<b>亏本警告！</b>净利率为负，请立即调整定价或降低成本！":nm<10?"净毛利率仅"+pct(nm)+"，利润空间极薄，建议提高售价或降低进货成本。":"净毛利率"+pct(nm)+"，低于安全线15%，建议优化成本结构。"}else E.noticeBox.style.display="none";
+var tm=parseFloat(E.targetMarginSlider.value)||30;
+var vr=cp/100+(cp/100*0.08)+0.0212+0.05;
+if(co)vr+=cr/100;if(so)vr+=sr/100;if(ao)vr+=ar/100;if(ro)vr+=rr/100;if(po)vr+=pr/100;if(wo)vr+=wr/100;
+var ff=0.5+pk,den=1-tm/100-vr,rs=0;
+if(den>0)rs=(c+lo+ff)/den;
+if(rs>0){E.reversePriceMYR.textContent=fM(rs);E.reversePriceRMB.textContent="≈ "+fRMB(tR(rs));E.btnApplyReverse.style.display=""}else{E.reversePriceMYR.textContent="不可达";E.reversePriceRMB.textContent="目标净利率过高，可变费率已超限";E.btnApplyReverse.style.display="none"}}
+E.targetMarginSlider.addEventListener("input",function(){E.targetMarginVal.textContent=this.value+"%";uA()});
+E.btnApplyReverse.addEventListener("click",function(){var m=E.reversePriceMYR.textContent.match(/[\d.]+/);if(m){var p=parseFloat(m[0]);E.sellMYR.value=p;E.sellRMB.value=tR(p).toFixed(2);lE.sell="MYR";uSD();uA()}});
+E.category.addEventListener("change",uA);E.logistics.addEventListener("input",function(){uSD();uA()});E.packaging.addEventListener("input",uA);
+var opts=[["optCoins","coinsRate","coinsVal"],["optShip","shipRate","shipVal"],["optAd","adRate","adVal"],["optWithdraw","withdrawRate","withdrawVal"],["optReturn","returnRate","returnVal"],["optPromo","promoRate","promoVal"]];
+for(var i=0;i<opts.length;i++){(function(o,r,v){E[o].addEventListener("change",function(){E[v].textContent=E[r].value+"%";uA()});E[r].addEventListener("input",function(){E[v].textContent=this.value+"%";uA()})})(opts[i][0],opts[i][1],opts[i][2])}
+var SK="shopee_my_calc_history";
+function cN(v){var m={"4":"汽车/书籍","5":"电子/家居/母婴/其他","6":"时尚/美妆/健康"};return m[v]||"其他"}
+function lH(){try{return JSON.parse(localStorage.getItem(SK))||[]}catch(e){return[]}}
+function sH(r){try{localStorage.setItem(SK,JSON.stringify(r))}catch(e){}}
+function rH(){
+var rs=lH();
+if(rs.length===0){E.historyTable.style.display="none";E.historyEmpty.style.display="";return}
+E.historyTable.style.display="";E.historyEmpty.style.display="none";
+var h="";
+for(var i=rs.length-1;i>=0;i--){var r=rs[i];
+h+="<tr><td>"+(r.time||"")+"</td><td>"+(r.note||"-")+"</td><td>"+(r.cat||"-")+"</td><td>"+fM(r.sell)+"</td><td>"+fM(r.cost)+"</td><td>"+fM(r.profit)+"</td><td style='color:"+(r.margin>=20?"var(--green)":r.margin>=10?"#e17055":"var(--accent)")+";font-weight:700'>"+pct(r.margin)+"</td><td><button class='load-btn' data-i='"+i+"'>取</button><button class='del-btn' data-i='"+i+"'>X</button></td></tr>"}
+E.historyBody.innerHTML=h;
+var lbs=E.historyBody.querySelectorAll(".load-btn");
+for(var j=0;j<lbs.length;j++){lbs[j].addEventListener("click",function(){var idx=parseInt(this.getAttribute("data-i"));var recs=lH();if(idx>=0&&idx<recs.length){var rec=recs[idx];E.sellMYR.value=rec.sell;E.sellRMB.value=tR(rec.sell).toFixed(2);E.costMYR.value=rec.cost;E.costRMB.value=tR(rec.cost).toFixed(2);if(rec.category)E.category.value=rec.category;uSD();uA()}})}
+var dbs=E.historyBody.querySelectorAll(".del-btn");
+for(var k=0;k<dbs.length;k++){dbs[k].addEventListener("click",function(){var idx=parseInt(this.getAttribute("data-i"));var recs=lH();recs.splice(idx,1);sH(recs);rH()})}}
+E.btnSave.addEventListener("click",function(){var cc=window._cc;if(!cc||cc.sell<=0)return;var recs=lH();var n=new Date();var ts=n.toLocaleDateString("zh-CN",{month:"short",day:"numeric"})+" "+n.toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"});recs.push({time:ts,note:(E.saveNote.value||"").trim()||"未命名",cat:cN(cc.category),category:cc.category,sell:cc.sell,cost:cc.cost,profit:cc.netProfit,margin:cc.netMarginVal});if(recs.length>50)recs=recs.slice(recs.length-50);sH(recs);E.saveNote.value="";rH()});
+E.btnClearAll.addEventListener("click",function(){if(confirm("确定清空全部历史记录？")){sH([]);rH()}});
+fR();uSD();uA();rH();
+</script>
+</body>
+</html>
